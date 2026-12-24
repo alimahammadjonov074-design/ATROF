@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ATROF Moderation</title>
+  <style>
+    :root{color-scheme:dark}body{margin:0;background:#09090b;color:#f7f7f8;font:14px system-ui;padding:24px}.layout{max-width:900px;margin:auto}h1{font-size:26px}.card{border:1px solid #29292f;border-radius:14px;padding:14px;margin:10px 0}.row{display:flex;justify-content:space-between;gap:12px}.muted{color:#9a9aa3}select,button,input{height:38px;border:1px solid #29292f;border-radius:8px;background:#19191e;color:white;padding:0 10px}button{background:#8b7cf6;border:0;font-weight:700}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{border:1px solid #29292f;border-radius:12px;padding:12px}.stat b{display:block;font-size:24px}
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <h1>ATROF Moderation</h1>
+    <label>Admin key <input id="key" type="password"></label>
+    <button id="load">Load queue</button>
+    <section class="stats" id="stats"></section>
+    <section id="reports"></section>
+  </main>
+  <script>
+    const keyInput=document.getElementById("key");
+    async function api(path,options={}){return fetch(path,{...options,headers:{...(options.headers||{}),"x-admin-key":keyInput.value,"Content-Type":"application/json"}}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||"Request failed");return d})}
+    async function loadQueue(){
+      try{
+        const [r,a]=await Promise.all([api("/api/admin/reports"),api("/api/admin/analytics")]);
+        document.getElementById("stats").innerHTML=[["Users",a.users],["Posts",a.posts],["Open reports",a.reportsOpen]].map(x=>`<div class="stat"><b>${x[1]}</b>${x[0]}</div>`).join("");
+        document.getElementById("reports").innerHTML=r.reports.map(report=>`<article class="card"><div class="row"><div><b>${report.reason}</b><p class="muted">${report.status} · ${report.createdAt}</p></div><select id="d-${report.id}"><option value="dismiss">Dismiss</option><option value="remove_post">Remove post</option><option value="block_creator">Block creator</option></select><button data-resolve="${report.id}">Resolve</button></div></article>`).join("")||'<p class="muted">No reports in queue.</p>';
+      }catch(e){alert(e.message)}
+    }
+    document.getElementById("load").onclick=loadQueue;
+    document.getElementById("reports").addEventListener("click",async e=>{
+      const id=e.target.dataset.resolve;if(!id)return;
+      try{await api("/api/admin/reports/"+id,{method:"PUT",body:JSON.stringify({decision:document.getElementById("d-"+id).value})});await loadQueue()}catch(e){alert(e.message)}
+    });
+  </script>
+</body>
+</html>

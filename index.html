@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>ATROF — Where AI creativity comes together</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <button class="brand" data-route="home" aria-label="ATROF home">ATROF<span>™</span></button>
+        <div class="top-actions">
+          <button class="icon-button" id="globalSearch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></button>
+          <button class="icon-button" id="postsButton" aria-label="Posts"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m5 18 4-4 3 3 3-4 4 5"/></svg></button>
+          <button class="icon-button" id="accountButton" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 3.5-6 8-6s7.2 1.8 8 6"/></svg></button>
+        </div>
+      </header>
+
+      <main id="main"></main>
+
+      <nav class="tabbar" aria-label="Primary navigation">
+        <button class="tab active" data-route="home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3Z"/></svg><small>Home</small></button>
+        <button class="tab" data-route="explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg><small>Explore</small></button>
+        <button class="tab create-tab" data-route="upload" aria-label="Upload AI creation"><span>＋</span></button>
+        <button class="tab" data-route="posts"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m5 18 4-4 3 3 3-4 4 5"/></svg><small>Posts</small></button>
+        <button class="tab" data-route="profile"><span class="avatar-mini"></span><small>Profile</small></button>
+      </nav>
+
+      <div class="sheet-backdrop" id="sheetBackdrop"></div>
+      <section class="upload-sheet" id="uploadSheet" aria-modal="true" role="dialog">
+        <div class="sheet-grip"></div>
+        <div class="sheet-head"><button class="text-button" data-close-sheet>Cancel</button><strong>Publish creation</strong><button class="publish-button" id="publishPost">Publish</button></div>
+        <div class="upload-body">
+          <label class="media-drop" id="mediaDrop">
+            <input id="postMedia" type="file" accept="image/*,video/mp4,video/webm" hidden />
+            <span id="mediaPreview">＋</span>
+            <b>Select AI visual</b>
+            <small>Image or short video · max 25 MB</small>
+          </label>
+          <textarea id="postCaption" placeholder="Tell the story behind this creation..." rows="3"></textarea>
+          <input id="postTags" placeholder="Tags: aiart, surreal, portrait" />
+          <label class="origin-row"><input id="aiOrigin" type="checkbox" checked /><span><b>AI-created declaration</b><small>I created or substantially transformed this visual with AI</small></span></label>
+          <label class="origin-row"><input id="remixAllowed" type="checkbox" /><span><b>Allow remix attribution</b><small>Other creators may build on this work</small></span></label>
+          <button class="lineage-button" id="addLineage">＋ Add inspiration source</button>
+        </div>
+      </section>
+
+      <section class="action-modal" id="actionModal" aria-modal="true" role="dialog">
+        <div class="sheet-grip"></div>
+        <div id="actionModalBody"></div>
+      </section>
+      <div class="toast" id="toast"></div>
+    </div>
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

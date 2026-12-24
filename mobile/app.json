@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "ATROF",
+    "slug": "atrof",
+    "scheme": "atrof",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {"supportsTablet": true},
+    "android": {"edgeToEdgeEnabled": true},
+    "plugins": ["expo-router"]
+  }
+}
